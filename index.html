@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Smart Meter Tampering Detection</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <style>
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        margin: 0;
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(135deg, #ffff, #ffff);
+    }
+
+    .container {
+        display: flex;
+        flex-wrap: wrap;
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        overflow: hidden;
+        max-width: 900px;
+        width: 100%;
+    }
+
+    .left-panel, .right-panel {
+        padding: 40px;
+        flex: 1;
+        min-width: 300px;
+    }
+
+    .left-panel h2 {
+        color: #007bff;
+        margin-bottom: 25px;
+    }
+
+    input[type="number"] {
+        width: 100%;
+        padding: 14px 12px;
+        margin-bottom: 20px;
+        border-radius: 8px;
+        border: 1px solid #ccc;
+        transition: border 0.3s;
+    }
+
+    input[type="number"]:focus {
+        outline: none;
+        border-color: #007bff;
+    }
+
+    button {
+        background-color: #007bff;
+        color: white;
+        padding: 12px 25px;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 16px;
+        transition: background 0.3s, transform 0.2s;
+    }
+
+    button:hover {
+        background-color: #0056b3;
+        transform: translateY(-2px);
+    }
+
+    .right-panel {
+    background: #f5f5f5; /* soft gray background, or pick any color you like */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    /* Remove the border-left */
+    /* border-left: 1px solid; */
+}
+
+.output-box {
+    background: #e9f0ff; /* nice light blue */
+    padding: 30px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    border: none; /* remove any red border */
+}
+
+.output-box h3 {
+    color: #007bff; /* blue heading instead of red */
+    margin-bottom: 10px;
+}
+
+    .output-box p {
+        font-weight: bold;
+        color: #333;
+    }
+
+    @media (max-width: 700px) {
+        .container {
+            flex-direction: column;
+        }
+        .right-panel {
+            border-left: none;
+            border-top: 1px solid #f7d6c7;
+        }
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <div class="left-panel">
+        <h1>Smart Meter Tampering Detection</h1>
+
+        <input type="number" id="voltage" placeholder="Voltage">
+        <input type="number" id="current" placeholder="Current">
+        <input type="number" step="0.01" id="power_factor" placeholder="Power Factor">
+        <input type="number" step="0.01" id="energy" placeholder="Energy Consumption (kWh)">
+
+        <button onclick="predict()">Check Status</button>
+    </div>
+
+    <div class="right-panel">
+        <div id="result-box">
+            <h2>Status will appear here</h2>
+        </div>
+    </div>
+</div>
+<div class="lightning"></div>
+
+<script src="/static/js/script.js"></script>
+</body>
+</html>
